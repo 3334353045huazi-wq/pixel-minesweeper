@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#202334">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Minesweeper">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>&#20687;&#32032;&#25195;&#38647;</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-panel" aria-label="&#25195;&#38647;&#28216;&#25103;">
+      <header class="top-bar">
+        <div class="counter" aria-label="&#21097;&#20313;&#22320;&#38647;">
+          <span class="counter-label">&#38647;</span>
+          <span id="mineCount" class="counter-value">010</span>
+        </div>
+
+        <button id="restartButton" class="restart-button" type="button" aria-label="&#37325;&#26032;&#24320;&#22987;">:)</button>
+
+        <div class="counter" aria-label="&#29992;&#26102;">
+          <span class="counter-label">&#31186;</span>
+          <span id="timer" class="counter-value">000</span>
+        </div>
+      </header>
+
+      <div class="controls" aria-label="&#38590;&#24230;&#36873;&#25321;">
+        <button class="difficulty-button is-active" type="button" data-level="beginner">&#21021;&#32423;</button>
+        <button class="difficulty-button" type="button" data-level="intermediate">&#20013;&#32423;</button>
+        <button class="difficulty-button" type="button" data-level="expert">&#39640;&#32423;</button>
+      </div>
+
+      <p id="statusText" class="status-text" role="status" aria-live="polite">&#24038;&#38190;&#25110;&#28857;&#25353;&#25171;&#24320;&#65292;&#21491;&#38190;&#25110;&#38271;&#25353;&#25554;&#26071;</p>
+
+      <div class="board-scroll">
+        <div id="board" class="board" aria-label="&#25195;&#38647;&#26827;&#30424;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

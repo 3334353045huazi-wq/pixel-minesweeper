@@ -1,0 +1,316 @@
+:root {
+  --bg: #1f2130;
+  --panel: #34384f;
+  --panel-dark: #202334;
+  --panel-light: #555b7c;
+  --tile: #8f96b8;
+  --tile-light: #c5cae4;
+  --tile-dark: #5d6384;
+  --open: #d8d2bd;
+  --open-dark: #9d947d;
+  --text: #fff6d7;
+  --red: #f14f4f;
+  --yellow: #ffd166;
+  --green: #70d66b;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --cell-size: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--text);
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
+    var(--bg);
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+  font-family: "Courier New", Consolas, monospace;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+}
+
+.game-panel {
+  width: min-content;
+  max-width: 100%;
+  padding: 14px;
+  background: var(--panel);
+  border: 4px solid var(--panel-light);
+  box-shadow:
+    0 0 0 4px var(--panel-dark),
+    12px 12px 0 var(--shadow);
+}
+
+.top-bar {
+  display: grid;
+  grid-template-columns: 112px 56px 112px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px;
+  background: var(--panel-dark);
+  border: 3px solid var(--panel-light);
+}
+
+.counter {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  min-width: 0;
+  border: 3px solid #111321;
+  background: #111321;
+}
+
+.counter-label,
+.counter-value {
+  display: block;
+  height: 34px;
+  line-height: 34px;
+  text-align: center;
+}
+
+.counter-label {
+  color: #111321;
+  background: var(--yellow);
+  font-weight: 700;
+}
+
+.counter-value {
+  color: var(--red);
+  background: #07080e;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.restart-button,
+.difficulty-button {
+  color: var(--text);
+  background: var(--tile);
+  border: 0;
+  border-top: 4px solid var(--tile-light);
+  border-left: 4px solid var(--tile-light);
+  border-right: 4px solid var(--tile-dark);
+  border-bottom: 4px solid var(--tile-dark);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.restart-button {
+  width: 56px;
+  height: 48px;
+  color: #222431;
+  background: var(--yellow);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.restart-button:active,
+.difficulty-button:active,
+.difficulty-button.is-active {
+  border-top-color: var(--tile-dark);
+  border-left-color: var(--tile-dark);
+  border-right-color: var(--tile-light);
+  border-bottom-color: var(--tile-light);
+  transform: translate(1px, 1px);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+
+.difficulty-button {
+  min-width: 92px;
+  height: 38px;
+  padding: 0 10px;
+  font-weight: 700;
+}
+
+.difficulty-button.is-active {
+  color: #111321;
+  background: var(--green);
+}
+
+.status-text {
+  min-height: 24px;
+  margin: 0 0 10px;
+  color: var(--text);
+  text-align: center;
+  font-weight: 700;
+}
+
+.board-scroll {
+  max-width: calc(100vw - 48px);
+  overflow-x: auto;
+  padding: 4px;
+  background: var(--panel-dark);
+  border: 4px solid var(--panel-light);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.board {
+  display: grid;
+  width: max-content;
+  background: var(--panel-dark);
+  border: 2px solid var(--panel-dark);
+  touch-action: pan-x pan-y;
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #1f2130;
+  background: var(--tile);
+  border: 0;
+  border-top: 4px solid var(--tile-light);
+  border-left: 4px solid var(--tile-light);
+  border-right: 4px solid var(--tile-dark);
+  border-bottom: 4px solid var(--tile-dark);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.cell:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: -3px;
+}
+
+.cell.is-open {
+  background: var(--open);
+  border: 1px solid var(--open-dark);
+  cursor: default;
+}
+
+.cell.is-flagged {
+  color: var(--yellow);
+}
+
+.cell.is-mine {
+  background: #e4d5ad;
+}
+
+.cell.is-hit {
+  color: #111321;
+  background: var(--red);
+}
+
+.cell.n1 { color: #266bff; }
+.cell.n2 { color: #168f3a; }
+.cell.n3 { color: #d23535; }
+.cell.n4 { color: #492db5; }
+.cell.n5 { color: #9d2f25; }
+.cell.n6 { color: #008c8c; }
+.cell.n7 { color: #111321; }
+.cell.n8 { color: #6a6f7f; }
+
+.game-panel.is-win .restart-button {
+  background: var(--green);
+}
+
+.game-panel.is-lost .restart-button {
+  background: var(--red);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --cell-size: 34px;
+  }
+
+  .game-shell {
+    align-items: flex-start;
+    padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  .game-panel {
+    width: 100%;
+    padding: 10px;
+    box-shadow:
+      0 0 0 4px var(--panel-dark),
+      6px 6px 0 var(--shadow);
+  }
+
+  .top-bar {
+    grid-template-columns: minmax(82px, 1fr) 50px minmax(82px, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .counter {
+    grid-template-columns: 24px 1fr;
+  }
+
+  .counter-label,
+  .counter-value {
+    height: 30px;
+    line-height: 30px;
+  }
+
+  .counter-value {
+    font-size: 20px;
+  }
+
+  .restart-button {
+    width: 50px;
+    height: 44px;
+  }
+
+  .difficulty-button {
+    min-width: 0;
+    height: 40px;
+    padding: 0 6px;
+    font-size: 14px;
+  }
+
+  .status-text {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .board-scroll {
+    max-width: calc(100vw - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  }
+}
